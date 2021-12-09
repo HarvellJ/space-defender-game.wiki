@@ -1,0 +1,1 @@
+![](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/BuildAgentRunning.gif)
