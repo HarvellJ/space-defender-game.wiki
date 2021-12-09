@@ -14,26 +14,26 @@ I will spare going into too much detail, as the [AltUnity site](https://altom.gi
 
 You can install AltUnity into your Unity project via the asset store. Once imported, you will gain an ‘AltUnity Tools’ option in your toolbar, from which you can launch the ‘Tester Editor’
 
-<picture 1>
+![AltUnity Tools Unity Editor](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture1.png)
 
-<picture 2>
+![AltUnity Test Editor](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture2.png)
 
 As per the [AltUnity tutorial](https://www.youtube.com/watch?v=L4yAgv8Jc8s&ab_channel=Altom), we can create tests that will show in the editor by creating our test scripts under a folder at AltUnityTester>Editor>Tests (creating the test folder ourselves). We can create a basic AltUnity test file via the create menu. This will create an Nunit test file.
 
-<picture 3>
+![Creating AltUnity Test Script](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture3.png)
 
 Tests created here will then show up in the AltUnity Tester Editor window in Unity, and we can execute them using the AltUnity Tester Editor GUI. The tests work by referencing an AltUnityDriver object which interacts with the AltUnity Server that is added to our game. This is one way of writing out tests with AltUnity.
 
-<picture 4>
+![AltUnity Test List](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture4.png)
 
 If we want to run our game with an instance of AltUnity Server, so we can run our tests, we can do so by clicking on ‘Play in Editor’ within the AltUnity Editor. When it runs, you’ll see a popup over your game indicating that the AltUnity Server is running. We can then run our tests. When we do, we should see the game change state as per the code in our test.
 
-<picture 5>
+![Starting AltUnity](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture6.gif)
 
 ## The CI Process
 Ok, so we’ve had a look at how AltUnity works, and how we can create a simple test file via the GUI. But how do we get this all to run as part of a CI build? Let’s first draw out how we want this to work.
 
-<picture 6>
+![CI Pipeline Diagram](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture7.png)
 
 The above illustrates an example CI process for our game. Once a developer checks in some changes, we checkout the code, build the game and execute the tests. If this all passes, we will pass the CI build and merge the changes.
 
@@ -103,7 +103,7 @@ _Note: this command will error if you also have your game open in Unity._
 
 If the above has ran successfully, your game should launch, and you should see the AltUnity Server popup running over the top (if you’re not running on a windows admin account, you may get a firewall prompt also).
 
-<picture 7>
+![AltUnity Tester Running in Game](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture8.png)
 
 This means our AltUnity server is running within our game code, and we can now call it from our tests. Now all we need to do is write some tests!
 
@@ -152,7 +152,7 @@ Start a fresh instance of your game, either by running the build script created 
 dotnet test
 ```
 
-<picture 8>
+![Running Tests from CMD](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture9.gif)
 
 You should see the game instance be controlled by your test code, and the results of your tests output to the test window.
 
@@ -183,7 +183,7 @@ Now we’ve technically automated our game build and testing locally. Let’s ge
 ## Creating the CI Pipeline
 For this, we’re going to be using Azure DevOps. Navigate to your DevOps organisation and create a project if you don’t have one already. Under the project, navigate to project settings > agent pools.
 
-<picture 9>
+![Azure DevOps Agent Pools](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture10.png)
 
 Now you’re going to need a machine that you can use as a build agent that has Unity installed. For me, I’m using my local desktop for the sake of this exercise. In a real scenario, you’d want to use a dedicated build agent.
 
@@ -191,7 +191,7 @@ Once you have identified which machine to use as a build agent, select the ‘De
 
 Once complete, in your Agent Pool > Agents, you should see your build agent listed.
 
-<picture 10>
+![Azure DevOps Local Unity Agent](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture11.png)
 
 Now, make sure all of your local changes to your game project, including the custom build script, are published to a repository, in my example, I’m using GitHub. Once that’s done, create a new pipeline by navigating to ‘Pipelines’ in the left project menu. Choose your repository type and work through the wizard accordingly. If you’re using the example GitHub project, you will get prompted to authenticate and setup permissions. Just follow the pages as prompted to set this up.
 
@@ -223,15 +223,15 @@ steps:
 
 Once you’ve created your pipeline, make sure your build agent is running. During setup, you’ll have configured it to run either as a service or manually. If configured to run manually, you can run it by executing the run.cmd command in an admin PowerShell window, within the build agent folder you downloaded earlier. If it’s running, you should see something like the following:
 
-<picture 11>
+![Running Build Agent Locally](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture12.png)
 
 Within Azure DevOps > Project Settings > Agent Pools, if you open your agent pool, you should be able to see your agent as ‘Online’ under the ‘Agents’ tab.
 
-<picture 12>
+![Build Agent Running](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture13.png)
 
 Now you’re setup. Run your pipeline. If all executes correctly, you should see the job be picked up by your agent in your PowerShell window. After a short delay, it will execute the steps and you should see your game launch in the background on your build machine.
 
-<picture 13>
+![Build Agent PowerShell Listening for and Running Jobs](https://github.com/HarvellJ/space-defender-game/blob/master/Wiki/Images/Picture14.png)
 
 _Note: make sure you run the agent using an account with admin access on the machine, otherwise you may get prompted to accept windows firewall._
 
